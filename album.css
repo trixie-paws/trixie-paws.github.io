@@ -91,7 +91,7 @@ h2>img{width:1.24em;transform:rotate(7deg)}
 .picture{background:#dceef8}
 .card[data-id=book] .picture,.card[data-id=nap] .picture,.card[data-id=blanket] .picture{background:#ffe1d8}
 .card[data-id=pillow] .picture,.card[data-id=ears] .picture,.card[data-id=hello] .picture{background:#ffefc8}
-.card[data-id=peek] .picture,.card[data-id=cuddle] .picture,.card[data-id=sunlight] .picture{background:#e4efdc}
+.card[data-id=cuddle] .picture,.card[data-id=sunlight] .picture{background:#e4efdc}
 .label{display:flex;font-size:1.15rem;line-height:1.15;min-height:var(--caption);align-items:center;text-align:left;font-weight:500;padding:0 38px 0 5px}
 .card .like{position:absolute;bottom:0;right:-3px;width:42px;height:var(--caption);border-radius:50%;display:grid;place-items:center;transition:transform .2s,color .2s}
 .like:hover{transform:scale(1.1);color:#de6045}
@@ -296,4 +296,3 @@ html:has(.full-album){scroll-padding-top:12px}
   html:not(:has(.full-album,dialog[open])){scroll-snap-type:y proximity}
 }
 .stage>img[src$="/run.webp"]{max-height:420px}
-.stage>img[src$="/peek.webp"]{max-height:320px}

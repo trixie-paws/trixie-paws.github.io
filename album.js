@@ -15,7 +15,6 @@ const library = (en ? [
   ['book','My memoir','Trixie in glasses reading a yellow book with her face on the cover'],
   ['run','Catch me!','Trixie racing toward the camera, paws in the air'],
   ['pillow','Still awake…','A very sleepy Trixie trying to keep both eyes open'],
-  ['peek','No peeking!','Trixie squatting in a striped sweater, her fluffy tail sticking out'],
   ['chin','Five more minutes','Trixie resting her chin beside one paw']
 ] : [
   ['sweater','新毛衣好看吗','穿着蓝棕条纹毛衣，托着两只小爪子的 Trixie'],
@@ -29,11 +28,10 @@ const library = (en ? [
   ['book','这是我的自传','Trixie 戴着眼镜，翻看一本封面上有自己的黄皮书'],
   ['run','追得上我吗？','小爪子腾空，向镜头飞奔的 Trixie'],
   ['pillow','我还没睡…','趴着眯起眼睛、快睡着的 Trixie'],
-  ['peek','不许偷看！','Trixie 穿着条纹衫蹲下来，毛茸茸的尾巴翘在身后'],
   ['chin','再躺五分钟','Trixie 趴着，眼睛睁得圆溜溜的']
 ]).map(([id, title, alt]) => ({id, title, alt, src:'photos/'+id+'.webp'+revision(id)}));
 // Keep the former dinner sticker in the library for people who saved it.
-const photos = ['ears','nap','sunlight','chin','book','run','pillow','peek','sweater','hello','cuddle','blanket'].map(id=>library.find(p=>p.id===id));
+const photos = ['ears','nap','sunlight','chin','book','run','pillow','sweater','hello','cuddle','blanket'].map(id=>library.find(p=>p.id===id));
 const fullAlbum = document.body.classList.contains('full-album');
 const months = en ? [
   ['april','My first little woof','I was born in April. Picture a tiny ball of honey-colored fluff with two soft ears and four little paws.','Illustration of baby Trixie wrapped in a blanket'],
