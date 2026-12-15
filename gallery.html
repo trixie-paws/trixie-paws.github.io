@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f0e6">
+<meta name="robots" content="noindex,nofollow">
+<title>Trixie’s photo album</title>
+<meta name="description" content="Meet Trixie, a honey-colored Chihuahua. Explore her sticker book and read her puppy diary.">
+<link rel="icon" type="image/svg+xml" href="./art/trixie.svg">
+<link rel="preload" href="./fonts/kuaile.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="album.css?v=4">
+<script defer src="album.js?v=5"></script>
+</head>
+<body class="full-album">
+<svg width="0" height="0" class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+  <symbol id="i-heart" viewBox="0 0 32 32"><path d="M16 28S2.7 20 2.7 11.8C2.7 3.4 12 2 16 9c3.9-7 13.4-5.6 13.4 2.8C29.4 20 16 28 16 28Z"/></symbol>
+  <symbol id="i-save" viewBox="0 0 32 32"><path d="M16 3v17m-7-7 7 7 7-7M4 20v5q0 3 3 3h18q3 0 3-3v-5"/></symbol>
+  <symbol id="i-cross" viewBox="0 0 32 32"><path d="m8 8 16 16M8 24 24 8"/></symbol>
+  <symbol id="i-paw" viewBox="0 0 42 38" fill="currentColor" stroke="none"><ellipse cx="6" cy="16" rx="4.3" ry="6.2" transform="rotate(-23 6 16)"/><ellipse cx="15" cy="7" rx="4.7" ry="6.5" transform="rotate(-10 15 7)"/><ellipse cx="27" cy="7.4" rx="4.8" ry="6.7" transform="rotate(10 27 7.4)"/><ellipse cx="36" cy="17" rx="4.3" ry="6.2" transform="rotate(26 36 17)"/><path d="M10 24C14 20 15 15 21 15 27 15 28 20 32 24 39 32 33 39 25 36Q21 34 17 36C7 39 4 31 10 24Z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 32 32"><path d="M9 6Q9 3 12 5L27 14Q30 16 27 18L12 27Q9 29 9 26Z" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 32 32"><path stroke-width="6" d="M11 6V26M22 6V26"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 32 32"><path d="M20 6 10 16l10 10"/></symbol>
+  <symbol id="i-twinkle" viewBox="0 0 55 60"><path d="M27 3C30 22 34 25 52 29 34 33 31 37 27 57 23 38 21 34 3 30 21 25 23 22 27 3Z" fill="currentColor" stroke="#553626" stroke-linejoin="round" stroke-width="3.4"/></symbol>
+</defs>
+</svg>
+<div class="masthead">
+  <header class="wrap header">
+    <a href="index.html#home" class="brand"><img width="54" height="50" src="art/trixie.svg" alt="">Trixie</a>
+    <nav aria-label="Main navigation">
+      <a href="index.html#home">Home</a><a href="#album" aria-current="page">Sticker book</a><a href="index.html#diary">Diary</a><a href="index.html#pumpkin" class="pump-link" title="Give Trixie a pumpkin" aria-label="Give Trixie a pumpkin"><img src="art/pumpkin.svg" alt=""><span>Pumpkin</span></a>
+    </nav>
+    <div class="tools"><a class="lang" href="gallery-zh.html" lang="zh-CN" hreflang="zh-CN" aria-label="切换到中文">中文</a><button class="favorites pill" id="favorites"><svg class="icon"><use href="#i-heart"/></svg><span>Favorites</span><b hidden></b></button></div>
+  </header>
+</div>
+<main>
+<section id="album" class="album wrap" aria-labelledby="albumTitle">
+  <a class="back-link" href="index.html#album"><svg class="icon" aria-hidden="true"><use href="#i-prev"/></svg>Back to highlights</a>
+  <div class="album-heading">
+    <h1 id="albumTitle">All photos<svg class="underline" aria-hidden="true" viewBox="0 0 170 14" preserveAspectRatio="none"><path d="M4 11Q76 -2 165 8" fill="none" stroke="#ffac8e" stroke-linecap="round" stroke-width="6"/></svg></h1>
+    <button class="play pill" id="autoplay"><svg class="icon"><use href="#i-play"/></svg>Slideshow</button>
+  </div>
+  <div class="gallery" id="stickers"></div>
+  <a class="pill cta browse" href="index.html#album"><svg aria-hidden="true" class="icon"><use href="#i-prev"/></svg>Back to highlights</a>
+</section>
+</main>
+<footer><a class="brand" href="index.html#home" aria-label="Back to home"><img width="43" height="40" src="art/trixie.svg" alt="">Trixie</a><span>Paws and kisses!</span><a href="#album">Back to top</a></footer>
+<dialog id="faves" aria-labelledby="favesTitle"><div class="collection">
+  <button class="close circle" aria-label="Close favorites"><svg class="icon"><use href="#i-cross"/></svg></button>
+  <h2 id="favesTitle">Favorites</h2>
+  <div class="empty"><img src="art/trixie.svg" alt=""><p>No favorites yet.<br>Tap the heart on any sticker to save it here.</p><a href="#album" class="pill cta">Browse stickers</a></div>
+  <div id="saved" class="gallery"></div><small>Your favorites stay in this browser.</small>
+</div></dialog>
+<dialog id="viewer" aria-labelledby="caption">
+  <div class="view-inner">
+    <button class="close circle" aria-label="Close viewer"><svg class="icon"><use href="#i-cross"/></svg></button>
+    <div class="stage">
+      <button class="circle previous" aria-label="Previous sticker"><svg class="icon"><use href="#i-prev"/></svg></button>
+      <img id="big" alt="">
+      <button class="circle next" aria-label="Next sticker"><svg class="icon"><use href="#i-prev"/></svg></button>
+    </div>
+    <div class="details" aria-live="polite">
+      <h3 id="caption"></h3><p id="info"></p>
+    </div>
+    <div class="controls">
+      <button class="circle" id="pause" aria-label="Slideshow"><svg class="icon"><use href="#i-play"/></svg></button>
+      <button class="pill download" id="download"><svg class="icon"><use href="#i-save"/></svg>Save sticker</button>
+      <button class="circle like" aria-label="Add to favorites" aria-pressed="false"><svg class="icon"><use href="#i-heart"/></svg></button>
+    </div>
+  </div>
+</dialog>
+<div id="status" role="status"></div>
+</body>
+</html>
